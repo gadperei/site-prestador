@@ -140,8 +140,8 @@ export const cliente = validarCliente({
       legenda: 'Troca de quadro de distribuição', bairro: 'Jd. das Flores, Osasco', mes: 'out/2026',
     },
     {
-      fotoAntes: 'fiacao-antes.jpg', fotoDepois: 'fiacao-depois.jpg',
-      legenda: 'Fiação exposta embutida', bairro: 'Centro, Barueri', mes: 'set/2026',
+      fotoAntes: 'padrao-antes.jpg', fotoDepois: 'padrao-depois.jpg',
+      legenda: 'Padrão de entrada refeito', bairro: 'Centro, Barueri', mes: 'set/2026',
     },
   ],
 

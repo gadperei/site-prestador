@@ -1,0 +1,42 @@
+---
+import type { Cliente } from '../data/schema';
+interface Props { cliente: Cliente }
+const { servicos } = Astro.props.cliente;
+---
+
+<section>
+  <div class="conteudo">
+    <p class="rotulo">O que eu resolvo</p>
+    <h2>Serviços</h2>
+    <ul>
+      {servicos.map((s) => (
+        <li>
+          <span class="icone" aria-hidden="true">{s.icone}</span>
+          {s.nome}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    padding: 0.75rem 0.9rem;
+    border: 2px solid var(--fundo);
+    border-radius: 12px;
+  }
+  .icone {
+    font-size: 1.3rem;
+  }
+</style>

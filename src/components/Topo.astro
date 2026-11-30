@@ -1,0 +1,30 @@
+---
+import type { Cliente } from '../data/schema';
+interface Props { cliente: Cliente }
+const { negocio, seo } = Astro.props.cliente;
+---
+
+<header class="escuro">
+  <div class="conteudo topo">
+    <p class="marca">⚡ {negocio.nome.toUpperCase()}</p>
+    <p class="sub">{negocio.oficio} em {seo.cidadePrincipal} e região</p>
+  </div>
+</header>
+
+<style>
+  .topo {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+  }
+  .marca {
+    margin: 0;
+    font-weight: 900;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+  }
+  .sub {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Cliente } from '../data/schema';
+import { resolverFoto } from '../lib/fotos';
+interface Props { cliente: Cliente }
+const { trabalhos } = Astro.props.cliente;
+const fotos = import.meta.glob<ImageMetadata>('/src/assets/fotos/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  import: 'default',
+});
+---
+
+{trabalhos.length > 0 && (
+  <section class="escuro">
+    <div class="conteudo">
+      <p class="rotulo">Antes e depois</p>
+      <h2>Trabalhos recentes</h2>
+      {trabalhos.map((t) => (
+        <figure>
+          <div class="par">
+            <div class="foto">
+              <Image src={resolverFoto(t.fotoAntes, fotos)} alt={`${t.legenda}: antes`} widths={[360, 720]} sizes="(max-width: 720px) 50vw, 360px" />
+              <span class="selo antes">ANTES</span>
+            </div>
+            <div class="foto">
+              <Image src={resolverFoto(t.fotoDepois, fotos)} alt={`${t.legenda}: depois`} widths={[360, 720]} sizes="(max-width: 720px) 50vw, 360px" />
+              <span class="selo depois">DEPOIS</span>
+            </div>
+          </div>
+          <figcaption>
+            <strong>{t.legenda}</strong>
+            <span>📍 {t.bairro} · {t.mes}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  figure {
+    margin: 1rem 0 1.5rem;
+  }
+  .par {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .foto {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .selo {
+    position: absolute;
+    left: 0.4rem;
+    top: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+  }
+  .antes {
+    background: #fff;
+    color: var(--fundo);
+  }
+  .depois {
+    background: var(--destaque);
+    color: var(--fundo);
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+  }
+  figcaption span {
+    opacity: 0.8;
+    font-size: 0.85rem;
+  }
+</style>

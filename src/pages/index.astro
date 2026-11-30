@@ -1,16 +1,22 @@
 ---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Chamada from '../components/Chamada.astro';
+import Servicos from '../components/Servicos.astro';
+import Trabalhos from '../components/Trabalhos.astro';
+import Avaliacoes from '../components/Avaliacoes.astro';
+import Rodape from '../components/Rodape.astro';
+import { cliente } from '../data/cliente';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base cliente={cliente}>
+  <Topo cliente={cliente} />
+  <main>
+    <Chamada cliente={cliente} />
+    <Servicos cliente={cliente} />
+    <Trabalhos cliente={cliente} />
+    <section id="orcamento"></section>
+    <Avaliacoes cliente={cliente} />
+  </main>
+  <Rodape cliente={cliente} />
+</Base>

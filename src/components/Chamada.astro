@@ -1,0 +1,27 @@
+---
+import type { Cliente } from '../data/schema';
+import { linkWhatsApp } from '../lib/mensagem';
+interface Props { cliente: Cliente }
+const { negocio } = Astro.props.cliente;
+const whats = linkWhatsApp(negocio.whatsapp, 'Olá! Vim pelo site.');
+---
+
+<section class="destaque">
+  <div class="conteudo">
+    <h1>{negocio.chamada}</h1>
+    <p class="sub">{negocio.subchamada}</p>
+    <a class="botao botao-escuro" href={whats}>📲 CHAMAR NO WHATSAPP</a>
+    <a class="botao botao-claro" href="#orcamento">📋 Pedir orçamento</a>
+  </div>
+</section>
+
+<style>
+  h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    margin-top: 0.5rem;
+  }
+  .sub {
+    margin: 0 0 0.5rem;
+    font-weight: 600;
+  }
+</style>
