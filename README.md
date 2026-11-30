@@ -84,7 +84,9 @@ Atualize `src/assets/fotos/CREDITOS.md`.
 4. Publique (abaixo) com um projeto novo no Cloudflare Pages e ligue o domínio do cliente
    (ex.: `eletricistafulano.com.br`, comprado no registro.br).
 
-## Publicar (Cloudflare Pages)
+## Publicar (Cloudflare)
+
+O exemplo está no ar em https://site-prestador.gl-automacao.workers.dev (Cloudflare, ligado ao GitHub: cada push na `main` publica sozinho). Hoje o Cloudflare cria o projeto como **Worker**; o resultado é o mesmo.
 
 Não use o plano grátis da Vercel para clientes: ele proíbe uso comercial.
 

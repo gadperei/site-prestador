@@ -152,7 +152,7 @@ export const cliente = validarCliente({
   ],
   notaGeral: { nota: 4.9, total: 120, fonte: 'Google' },
 
-  seo: { cidadePrincipal: 'Osasco', url: 'https://volt-certo.pages.dev' },
+  seo: { cidadePrincipal: 'Osasco', url: 'https://site-prestador.gl-automacao.workers.dev' },
 
   demonstracao: true,
   credito: { mostrar: true, nome: 'GL Automação', whatsapp: '(11) 92599-5330' },
