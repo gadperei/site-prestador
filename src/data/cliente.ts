@@ -2,7 +2,7 @@
 // Para um cliente novo: troque estes dados e as fotos em src/assets/fotos/.
 import { validarCliente } from './schema';
 
-const fotoQuadro = { foto: 'quadro de luz', dica: 'Abra a tampa do quadro e fotografe todos os disjuntores.' };
+const fotoQuadro = { foto: 'do quadro de luz', dica: 'Abra a tampa do quadro e fotografe todos os disjuntores.' };
 
 export const cliente = validarCliente({
   negocio: {
@@ -27,12 +27,12 @@ export const cliente = validarCliente({
         {
           id: 'potencia', texto: 'Potência do chuveiro', tipo: 'unica', icone: '⚡', rotuloNaMensagem: 'Chuveiro',
           opcoes: ['5500 W', '6800 W', '7500 W'],
-          naoSei: { foto: 'etiqueta do chuveiro', dica: 'Fica atrás ou embaixo do chuveiro.' },
+          naoSei: { foto: 'da etiqueta do chuveiro', dica: 'Fica atrás ou embaixo do chuveiro.' },
         },
         {
           id: 'disjuntor', texto: 'Tamanho do disjuntor do chuveiro', tipo: 'unica', icone: '🔌', rotuloNaMensagem: 'Disjuntor',
           opcoes: ['25 A', '32 A', '40 A', '50 A'],
-          naoSei: { foto: 'disjuntor do chuveiro', dica: 'Fica no quadro de luz; o número está escrito na alavanca.' },
+          naoSei: { foto: 'do disjuntor do chuveiro', dica: 'Fica no quadro de luz; o número está escrito na alavanca.' },
         },
         {
           id: 'quando', texto: 'Quando o disjuntor cai?', tipo: 'unica', icone: '⏱', rotuloNaMensagem: 'Cai',
@@ -61,7 +61,7 @@ export const cliente = validarCliente({
         {
           id: 'amperagem', texto: 'A tomada é de 10 A ou 20 A?', tipo: 'unica', icone: '🔢', rotuloNaMensagem: 'Tomada',
           opcoes: ['10 A', '20 A'],
-          naoSei: { foto: 'tomada', dica: 'Tire de perto, com a tomada aparecendo inteira.' },
+          naoSei: { foto: 'da tomada', dica: 'Tire de perto, com a tomada aparecendo inteira.' },
         },
       ],
     },
@@ -128,7 +128,7 @@ export const cliente = validarCliente({
         {
           id: 'ligacao', texto: 'Tipo de ligação', tipo: 'unica', icone: '⚡', rotuloNaMensagem: 'Ligação',
           opcoes: ['monofásica', 'bifásica', 'trifásica'],
-          naoSei: { foto: 'medidor', dica: 'Fotografe o relógio de luz de frente, com a etiqueta legível.' },
+          naoSei: { foto: 'do medidor', dica: 'Fotografe o relógio de luz de frente, com a etiqueta legível.' },
         },
       ],
     },

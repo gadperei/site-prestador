@@ -4,11 +4,15 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { cliente } from '../src/data/cliente';
 import { NAO_SEI, linkWhatsApp, montarMensagem } from '../src/lib/mensagem';
 import { iniciarOrcamento, nomeCampo, respostasDoFormulario } from '../src/scripts/orcamento';
-import { exemploSpec } from './fixtures';
+import { exemploSpec } from './fixtures/respostas';
 
 // Usa o HTML real gerado pelo `astro build` (o `npm test` roda o build antes).
 const html = readFileSync('dist/index.html', 'utf8'); // caminho a partir da raiz do projeto
 const secao = html.match(/<section id="orcamento"[\s\S]*?<\/section>/)![0];
+
+// Estes testes usam as perguntas do exemplo Volt Certo; num cliente real eles são pulados
+// (a lógica continua coberta por tests/mensagem.test.ts com a cópia congelada do exemplo).
+const ehExemplo = cliente.negocio.nome === 'Volt Certo';
 
 let form: HTMLFormElement;
 
@@ -38,7 +42,7 @@ const preencherExemplo = () => {
 };
 const enviar = () => form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
 
-describe('respostasDoFormulario', () => {
+describe.runIf(ehExemplo)('respostasDoFormulario', () => {
   test('lê respostas do serviço escolhido', () => {
     preencherExemplo();
     expect(respostasDoFormulario(form, cliente)).toEqual(exemploSpec());
@@ -59,12 +63,28 @@ describe('respostasDoFormulario', () => {
     ]);
   });
 
-  test('urgente ausente vira false', () => {
+  test('urgente não respondido fica indefinido', () => {
+    expect(respostasDoFormulario(form, cliente).urgente).toBeUndefined();
+  });
+
+  test('urgente "Não" vira false', () => {
+    marcar('urgente', 'nao');
     expect(respostasDoFormulario(form, cliente).urgente).toBe(false);
   });
 });
 
-describe('iniciarOrcamento', () => {
+describe('sem JavaScript', () => {
+  test('o formulário vem escondido no HTML e o botão do WhatsApp fica no <noscript>', () => {
+    expect(form.hidden).toBe(true);
+    expect(secao).toMatch(/<noscript>[\s\S]*wa\.me[\s\S]*<\/noscript>/);
+  });
+  test.runIf(ehExemplo)('o script mostra o formulário', () => {
+    iniciarOrcamento(form, cliente, vi.fn());
+    expect(form.hidden).toBe(false);
+  });
+});
+
+describe.runIf(ehExemplo)('iniciarOrcamento', () => {
   test('mostra só as perguntas do serviço escolhido', () => {
     iniciarOrcamento(form, cliente, vi.fn());
     marcar('servico', 'tomada');

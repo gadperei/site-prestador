@@ -1,8 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import { normalizarWhatsapp, validarCliente } from '../src/data/schema';
 import { cliente } from '../src/data/cliente';
+import { voltCerto } from './fixtures/volt-certo';
 
-const copia = () => structuredClone(cliente) as any;
+const copia = () => structuredClone(voltCerto) as any;
 
 describe('normalizarWhatsapp', () => {
   test('aceita número com máscara', () => {
@@ -20,8 +21,20 @@ describe('normalizarWhatsapp', () => {
 });
 
 describe('validarCliente', () => {
-  test('aceita o arquivo de dados real', () => {
+  test('aceita o arquivo de dados real (qualquer cliente)', () => {
+    expect(() => validarCliente(structuredClone(cliente))).not.toThrow();
+  });
+
+  test('aceita o exemplo Volt Certo', () => {
     expect(validarCliente(copia()).negocio.nome).toBe('Volt Certo');
+  });
+
+  test('rejeita campo com nome digitado errado', () => {
+    const c = copia();
+    const p = c.servicos[0].perguntas[0];
+    p.naosei = p.naoSei;
+    delete p.naoSei;
+    expect(() => validarCliente(c)).toThrow(/servicos\[0\]\.perguntas\[0\].*naosei/);
   });
 
   test('normaliza os números de WhatsApp', () => {

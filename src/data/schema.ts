@@ -22,14 +22,14 @@ const whatsapp = z.string().transform((valor, ctx) => {
 const texto = z.string().trim().min(1, 'não pode ficar vazio');
 
 const pergunta = z
-  .object({
+  .strictObject({
     id: texto,
     texto: texto,
     tipo: z.enum(['unica', 'multipla', 'texto']),
     opcoes: z.array(texto).optional(),
     rotuloNaMensagem: texto,
     icone: texto,
-    naoSei: z.object({ foto: texto, dica: texto }).optional(),
+    naoSei: z.strictObject({ foto: texto, dica: texto }).optional(),
   })
   .superRefine((p, ctx) => {
     if (p.tipo === 'texto') {
@@ -43,7 +43,7 @@ const pergunta = z
   });
 
 const servico = z
-  .object({
+  .strictObject({
     id: texto,
     nome: texto,
     icone: texto,
@@ -59,8 +59,8 @@ const servico = z
     });
   });
 
-const schemaCliente = z.object({
-  negocio: z.object({
+const schemaCliente = z.strictObject({
+  negocio: z.strictObject({
     nome: texto,
     oficio: texto,
     tipoSchema: texto,
@@ -71,7 +71,7 @@ const schemaCliente = z.object({
     telefoneExibicao: texto,
     horario: texto,
     atende24h: z.boolean(),
-    cores: z.object({ fundo: texto, destaque: texto }).default({ fundo: '#111', destaque: '#ffd400' }),
+    cores: z.strictObject({ fundo: texto, destaque: texto }).default({ fundo: '#111', destaque: '#ffd400' }),
   }),
   servicos: z
     .array(servico)
@@ -86,20 +86,20 @@ const schemaCliente = z.object({
       });
     }),
   trabalhos: z.array(
-    z.object({ fotoAntes: texto, fotoDepois: texto, legenda: texto, bairro: texto, mes: texto }),
+    z.strictObject({ fotoAntes: texto, fotoDepois: texto, legenda: texto, bairro: texto, mes: texto }),
   ),
   avaliacoes: z.array(
-    z.object({ nota: z.number().min(1).max(5), texto: texto, nome: texto, cidade: texto }),
+    z.strictObject({ nota: z.number().min(1).max(5), texto: texto, nome: texto, cidade: texto }),
   ),
-  notaGeral: z.object({ nota: z.number().min(1).max(5), total: z.number().int().min(0), fonte: texto }),
-  seo: z.object({
+  notaGeral: z.strictObject({ nota: z.number().min(1).max(5), total: z.number().int().min(0), fonte: texto }),
+  seo: z.strictObject({
     titulo: texto.optional(),
     descricao: texto.optional(),
     cidadePrincipal: texto,
     url: z.url(),
   }),
   demonstracao: z.boolean(),
-  credito: z.object({ mostrar: z.boolean(), nome: texto, whatsapp }),
+  credito: z.strictObject({ mostrar: z.boolean(), nome: texto, whatsapp }),
 });
 
 export type Cliente = z.output<typeof schemaCliente>;
@@ -110,7 +110,9 @@ export type Trabalho = Cliente['trabalhos'][number];
 export type Avaliacao = Cliente['avaliacoes'][number];
 
 /** Confere o arquivo de dados e explica o erro com o caminho do campo. */
-export function validarCliente(dados: unknown): Cliente {
+export type DadosCliente = z.input<typeof schemaCliente>;
+
+export function validarCliente(dados: DadosCliente): Cliente {
   const r = schemaCliente.safeParse(dados);
   if (r.success) return r.data;
   const linhas = r.error.issues.map((i) => `- ${caminho(i.path)}: ${i.message}`);

@@ -5,7 +5,7 @@ import type { Cliente } from '../data/schema';
 import { resolverFoto } from '../lib/fotos';
 interface Props { cliente: Cliente }
 const { trabalhos } = Astro.props.cliente;
-const fotos = import.meta.glob<ImageMetadata>('/src/assets/fotos/*.{jpg,jpeg,png,webp}', {
+const fotos = import.meta.glob<ImageMetadata>('/src/assets/fotos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', {
   eager: true,
   import: 'default',
 });

@@ -19,7 +19,7 @@ const dados = JSON.stringify(cliente).replace(/</g, '\\u003c');
       <a class="botao botao-escuro" href={whats}>📲 Chamar no WhatsApp</a>
     </noscript>
 
-    <form data-orcamento novalidate>
+    <form data-orcamento novalidate hidden>
       <label class="campo">
         Seu nome
         <input name="nome" autocomplete="name" />
@@ -68,7 +68,7 @@ const dados = JSON.stringify(cliente).replace(/</g, '\\u003c');
                 </div>
                 {p.naoSei && (
                   <p class="dica" data-dica={nome} hidden>
-                    📷 Sem problema: depois mande uma foto da <b>{p.naoSei.foto}</b>. {p.naoSei.dica}
+                    📷 Sem problema: depois mande uma foto <b>{p.naoSei.foto}</b>. {p.naoSei.dica}
                   </p>
                 )}
               </fieldset>

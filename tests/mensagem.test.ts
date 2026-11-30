@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { cliente } from '../src/data/cliente';
+import { voltCerto as cliente } from './fixtures/volt-certo';
 import {
   NAO_SEI,
   fotosPendentes,
@@ -7,7 +7,7 @@ import {
   montarMensagem,
   validarRespostas,
 } from '../src/lib/mensagem';
-import { exemploSpec } from './fixtures';
+import { exemploSpec } from './fixtures/respostas';
 
 describe('montarMensagem', () => {
   test('gera exatamente o exemplo da spec', () => {
@@ -63,14 +63,30 @@ describe('montarMensagem', () => {
   });
 });
 
+describe('urgência', () => {
+  test('não respondida não aparece na mensagem', () => {
+    const r = exemploSpec();
+    r.urgente = undefined;
+    const linha = montarMensagem(r, cliente).split('\n')[2];
+    expect(linha).toBe('👤 Nome: Mariana · 📍 Km 18, Osasco');
+  });
+});
+
+describe('artigo da foto', () => {
+  test('usa "do" em palavra masculina', () => {
+    const r = { ...exemploSpec(), servicoId: 'falta-energia', perguntas: { geral: NAO_SEI } };
+    expect(montarMensagem(r, cliente)).toContain('🔌 Disjuntor geral: não sei (vou mandar foto do quadro de luz)');
+  });
+});
+
 describe('fotosPendentes', () => {
   test('lista a foto de cada "não sei"', () => {
-    expect(fotosPendentes(exemploSpec(), cliente)).toEqual(['etiqueta do chuveiro']);
+    expect(fotosPendentes(exemploSpec(), cliente)).toEqual(['da etiqueta do chuveiro']);
   });
   test('mantém a ordem das perguntas', () => {
     const r = exemploSpec();
     r.perguntas.disjuntor = NAO_SEI;
-    expect(fotosPendentes(r, cliente)).toEqual(['etiqueta do chuveiro', 'disjuntor do chuveiro']);
+    expect(fotosPendentes(r, cliente)).toEqual(['da etiqueta do chuveiro', 'do disjuntor do chuveiro']);
   });
 });
 

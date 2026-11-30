@@ -6,7 +6,8 @@ export const NAO_SEI = '__nao_sei__';
 export type Respostas = {
   nome: string;
   bairro: string;
-  urgente: boolean;
+  /** undefined = a pessoa não respondeu. */
+  urgente?: boolean;
   servicoId: string;
   descricao: string;
   /** Chave = id da pergunta do serviço escolhido. */
@@ -28,17 +29,18 @@ export function validarRespostas(r: Respostas, c: Cliente): string[] {
 function valorNaMensagem(p: Pergunta, resposta: string | string[] | undefined): string {
   if (resposta === undefined) return '';
   if (Array.isArray(resposta)) return resposta.map((x) => x.trim()).filter(Boolean).join(', ');
-  if (resposta === NAO_SEI) return p.naoSei ? `não sei (vou mandar foto da ${p.naoSei.foto})` : 'não sei';
+  if (resposta === NAO_SEI) return p.naoSei ? `não sei (vou mandar foto ${p.naoSei.foto})` : 'não sei';
   return resposta.trim();
 }
 
 export function montarMensagem(r: Respostas, c: Cliente): string {
   const servico = servicoEscolhido(r, c);
-  const urgencia = r.urgente ? '🚨 Urgente' : '🕒 Sem urgência';
+  const cabecalho = [`👤 Nome: ${r.nome.trim()}`, `📍 ${r.bairro.trim()}`];
+  if (r.urgente !== undefined) cabecalho.push(r.urgente ? '🚨 Urgente' : '🕒 Sem urgência');
   const linhas = [
     'Olá! Vim pelo site e quero um orçamento.',
     '',
-    `👤 Nome: ${r.nome.trim()} · 📍 ${r.bairro.trim()} · ${urgencia}`,
+    cabecalho.join(' · '),
     `🔧 Serviço: ${servico?.nome ?? ''}`,
   ];
   for (const p of servico?.perguntas ?? []) {

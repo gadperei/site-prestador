@@ -23,10 +23,6 @@ export function dadosEstruturados(c: Cliente): Record<string, unknown> {
     url: c.seo.url,
     areaServed: n.cidades.map((nome) => ({ '@type': 'City', name: nome })),
     ...(n.atende24h ? { openingHours: 'Mo-Su 00:00-23:59' } : {}),
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: c.notaGeral.nota,
-      reviewCount: c.notaGeral.total,
-    },
+    // Sem aggregateRating: o Google proíbe marcar como própria uma nota tirada de outro site.
   };
 }

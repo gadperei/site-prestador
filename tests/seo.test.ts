@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { cliente } from '../src/data/cliente';
+import { voltCerto as cliente } from './fixtures/volt-certo';
 import type { Cliente } from '../src/data/schema';
 import { dadosEstruturados, descricaoPagina, tituloPagina } from '../src/lib/seo';
 
@@ -33,7 +33,7 @@ describe('descricaoPagina', () => {
 });
 
 describe('dadosEstruturados', () => {
-  test('negócio local com telefone, cidades, horário e nota', () => {
+  test('negócio local com telefone, cidades e horário', () => {
     const d = dadosEstruturados(cliente) as any;
     expect(d['@context']).toBe('https://schema.org');
     expect(d['@type']).toBe('Electrician');
@@ -43,7 +43,9 @@ describe('dadosEstruturados', () => {
     expect(d.areaServed).toHaveLength(4);
     expect(d.areaServed[0]).toEqual({ '@type': 'City', name: 'Osasco' });
     expect(d.openingHours).toBe('Mo-Su 00:00-23:59');
-    expect(d.aggregateRating).toEqual({ '@type': 'AggregateRating', ratingValue: 4.9, reviewCount: 120 });
+  });
+  test('não marca a nota de outro site como avaliação própria (regra do Google)', () => {
+    expect(dadosEstruturados(cliente)).not.toHaveProperty('aggregateRating');
   });
   test('sem 24h não declara horário', () => {
     const d = dadosEstruturados(variar((c) => (c.negocio.atende24h = false)));

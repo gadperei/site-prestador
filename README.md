@@ -40,12 +40,14 @@ Tudo fica em `src/data/cliente.ts`:
       opcoes: ['5500 W', '6800 W', '7500 W'],
       icone: '⚡',
       rotuloNaMensagem: 'Chuveiro',      // aparece na mensagem do WhatsApp
-      naoSei: { foto: 'etiqueta do chuveiro', dica: 'Fica atrás ou embaixo do chuveiro.' },
+      naoSei: { foto: 'da etiqueta do chuveiro', dica: 'Fica atrás ou embaixo do chuveiro.' },
     },
   ],
 }
 ```
 
+- **naoSei.foto** começa com o artigo, porque vira "mande uma foto **do medidor**" / "**da etiqueta do chuveiro**".
+- Um nome de campo digitado errado (ex.: `naosei`) faz o build parar e dizer qual é.
 - **trabalhos**: fotos de antes e depois (nome do arquivo em `src/assets/fotos/`).
 - **avaliacoes** e **notaGeral**: depoimentos e nota.
 - **seo**: cidade principal e endereço do site. Título e descrição são gerados sozinhos.
@@ -63,7 +65,10 @@ O build para e diz o campo com problema, por exemplo:
 | `...opcoes: pergunta de texto não tem opções` | Pergunta `texto` não leva `opcoes`. |
 | `...naoSei: "não sei" só vale em pergunta de escolha única` | Tire o `naoSei` ou mude o tipo para `unica`. |
 | `WhatsApp inválido` | Confira o número (DDD + número). |
-| `Foto não encontrada em src/assets/fotos` | O nome no `cliente.ts` não bate com o arquivo. |
+| `Foto não encontrada em src/assets/fotos` | O nome no `cliente.ts` não bate com o arquivo (a mensagem lista as fotos que existem). |
+| `Unrecognized key` / `chave não reconhecida` | Nome de campo digitado errado: confira maiúsculas e acentos. |
+
+> Os números entre colchetes contam a partir de zero: `servicos[1]` é o **segundo** serviço.
 
 ## Trocar as fotos
 
@@ -75,7 +80,7 @@ Atualize `src/assets/fotos/CREDITOS.md`.
 
 1. No GitHub, abra este repositório e clique em **Use this template → Create a new repository**.
 2. Clone o novo repositório, edite `src/data/cliente.ts` (com `demonstracao: false`) e troque as fotos.
-3. `npm.cmd test` para conferir.
+3. `npm.cmd test` para conferir. Os testes conferem a página contra o **seu** `cliente.ts`; os testes do formulário que usam as perguntas do exemplo Volt Certo são pulados num cliente real. **Nunca** coloque `demonstracao: true` para fazer teste passar: isso tira o cliente do Google.
 4. Publique (abaixo) com um projeto novo no Cloudflare Pages e ligue o domínio do cliente
    (ex.: `eletricistafulano.com.br`, comprado no registro.br).
 

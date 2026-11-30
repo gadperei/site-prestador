@@ -32,7 +32,7 @@ export function respostasDoFormulario(form: HTMLFormElement, c: Cliente): Respos
   return {
     nome: texto(dados.get('nome')),
     bairro: texto(dados.get('bairro')),
-    urgente: dados.get('urgente') === 'sim',
+    urgente: { sim: true, nao: false }[texto(dados.get('urgente'))],
     servicoId,
     descricao: texto(dados.get('descricao')),
     perguntas,
@@ -48,6 +48,7 @@ export function iniciarOrcamento(
 ): void {
   const erros = form.querySelector<HTMLElement>('[data-erros]')!;
   const enviado = form.parentElement!.querySelector<HTMLElement>('[data-enviado]')!;
+  form.hidden = false; // sem JS o formulário fica escondido (sobra o botão do <noscript>)
 
   form.addEventListener('change', (e) => {
     const alvo = e.target as HTMLInputElement;
@@ -74,7 +75,7 @@ export function iniciarOrcamento(
     const link = linkWhatsApp(c.negocio.whatsapp, montarMensagem(r, c));
     const fotos = fotosPendentes(r, c);
     enviado.querySelector('[data-fotos]')!.textContent = fotos.length
-      ? `Agora mande no WhatsApp: ${fotos.map((f) => `foto da ${f}`).join(', ')}.`
+      ? `Agora mande no WhatsApp: ${fotos.map((f) => `foto ${f}`).join(', ')}.`
       : '';
     enviado.querySelector('a[data-reabrir]')!.setAttribute('href', link);
     form.hidden = true;
