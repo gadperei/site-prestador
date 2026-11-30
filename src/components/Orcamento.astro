@@ -1,0 +1,225 @@
+---
+import type { Cliente } from '../data/schema';
+import { NAO_SEI, linkWhatsApp } from '../lib/mensagem';
+import { nomeCampo } from '../scripts/orcamento';
+interface Props { cliente: Cliente }
+const { cliente } = Astro.props;
+const { servicos, negocio } = cliente;
+const whats = linkWhatsApp(negocio.whatsapp, 'Olá! Vim pelo site.');
+const dados = JSON.stringify(cliente).replace(/</g, '\\u003c');
+---
+
+<section id="orcamento" class="destaque">
+  <div class="conteudo">
+    <p class="rotulo">Resposta rápida</p>
+    <h2>📋 Pedir orçamento</h2>
+    <p class="intro">Responda com toques rápidos. Se não souber alguma coisa, marque "Não sei".</p>
+
+    <noscript>
+      <a class="botao botao-escuro" href={whats}>📲 Chamar no WhatsApp</a>
+    </noscript>
+
+    <form data-orcamento novalidate>
+      <label class="campo">
+        Seu nome
+        <input name="nome" autocomplete="name" />
+      </label>
+
+      <fieldset>
+        <legend>Qual o serviço?</legend>
+        <div class="opcoes">
+          {servicos.map((s) => (
+            <label class="opcao">
+              <input type="radio" name="servico" value={s.id} />
+              <span>{s.icone} {s.nome}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {servicos.map((s) => (
+        <div data-servico={s.id} hidden>
+          {s.perguntas.map((p) => {
+            const nome = nomeCampo(s.id, p.id);
+            if (p.tipo === 'texto') {
+              return (
+                <label class="campo">
+                  {p.texto}
+                  <input name={nome} />
+                </label>
+              );
+            }
+            return (
+              <fieldset>
+                <legend>{p.texto}</legend>
+                <div class="opcoes">
+                  {p.opcoes!.map((o) => (
+                    <label class="opcao">
+                      <input type={p.tipo === 'unica' ? 'radio' : 'checkbox'} name={nome} value={o} />
+                      <span>{o}</span>
+                    </label>
+                  ))}
+                  {p.naoSei && (
+                    <label class="opcao nao-sei">
+                      <input type="radio" name={nome} value={NAO_SEI} />
+                      <span>Não sei</span>
+                    </label>
+                  )}
+                </div>
+                {p.naoSei && (
+                  <p class="dica" data-dica={nome} hidden>
+                    📷 Sem problema: depois mande uma foto da <b>{p.naoSei.foto}</b>. {p.naoSei.dica}
+                  </p>
+                )}
+              </fieldset>
+            );
+          })}
+        </div>
+      ))}
+
+      <label class="campo">
+        Bairro / cidade
+        <input name="bairro" autocomplete="address-level2" />
+      </label>
+
+      <fieldset>
+        <legend>É urgente?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="urgente" value="sim" /><span>🚨 Sim</span></label>
+          <label class="opcao"><input type="radio" name="urgente" value="nao" /><span>Não</span></label>
+        </div>
+      </fieldset>
+
+      <label class="campo">
+        Quer contar mais alguma coisa? (opcional)
+        <textarea name="descricao" rows="3"></textarea>
+      </label>
+
+      <div class="erros" data-erros role="alert" tabindex="-1" hidden></div>
+
+      <button type="submit" class="botao botao-whats">Enviar pelo WhatsApp</button>
+    </form>
+
+    <div class="enviado" data-enviado hidden>
+      <p class="enviado-titulo">✅ Abrindo o WhatsApp com seu pedido…</p>
+      <p data-fotos></p>
+      <a class="botao botao-escuro" data-reabrir href={whats}>Abrir o WhatsApp de novo</a>
+    </div>
+  </div>
+  <script type="application/json" id="dados-orcamento" set:html={dados} />
+</section>
+
+<script>
+  import { iniciarOrcamento } from '../scripts/orcamento';
+  const form = document.querySelector<HTMLFormElement>('form[data-orcamento]');
+  const dados = document.getElementById('dados-orcamento');
+  if (form && dados) iniciarOrcamento(form, JSON.parse(dados.textContent ?? '{}'));
+</script>
+
+<style>
+  .intro {
+    margin: 0 0 1rem;
+  }
+  form {
+    display: grid;
+    gap: 1rem;
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  legend,
+  .campo {
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+  .campo {
+    display: grid;
+    gap: 0.4rem;
+  }
+  input:not([type='radio'], [type='checkbox']),
+  textarea {
+    font: inherit;
+    font-weight: 400;
+    padding: 0.75rem;
+    border: 3px solid var(--fundo);
+    border-radius: 10px;
+    background: #fff;
+    width: 100%;
+    min-height: 48px;
+  }
+  .opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .opcao {
+    position: relative;
+  }
+  .opcao input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .opcao span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border: 3px solid var(--fundo);
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .opcao input:checked + span {
+    background: var(--fundo);
+    color: var(--destaque);
+  }
+  .opcao input:focus-visible + span {
+    outline: 3px solid #1a6bd8;
+    outline-offset: 2px;
+  }
+  .nao-sei span {
+    border-style: dashed;
+  }
+  [data-servico] {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    border: 3px solid var(--fundo);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+  [data-servico][hidden],
+  [hidden] {
+    display: none;
+  }
+  .dica {
+    margin: 0.5rem 0 0;
+    padding: 0.6rem 0.75rem;
+    background: #fff8c2;
+    border-left: 5px solid var(--fundo);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+  }
+  .erros {
+    background: #fff;
+    border: 3px solid #c40000;
+    color: #c40000;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 800;
+  }
+  .erros :global(p) {
+    margin: 0.2rem 0;
+  }
+  .enviado-titulo {
+    font-weight: 900;
+    font-size: 1.2rem;
+  }
+</style>

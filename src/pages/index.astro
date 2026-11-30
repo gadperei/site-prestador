@@ -4,6 +4,7 @@ import Topo from '../components/Topo.astro';
 import Chamada from '../components/Chamada.astro';
 import Servicos from '../components/Servicos.astro';
 import Trabalhos from '../components/Trabalhos.astro';
+import Orcamento from '../components/Orcamento.astro';
 import Avaliacoes from '../components/Avaliacoes.astro';
 import Rodape from '../components/Rodape.astro';
 import { cliente } from '../data/cliente';
@@ -15,7 +16,7 @@ import { cliente } from '../data/cliente';
     <Chamada cliente={cliente} />
     <Servicos cliente={cliente} />
     <Trabalhos cliente={cliente} />
-    <section id="orcamento"></section>
+    <Orcamento cliente={cliente} />
     <Avaliacoes cliente={cliente} />
   </main>
   <Rodape cliente={cliente} />
